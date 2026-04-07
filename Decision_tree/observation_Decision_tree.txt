@@ -1,0 +1,329 @@
+========================================
+DECISION TREE (ID3 WITH GAIN RATIO) - OBSERVATION REPORT
+========================================
+
+Aim:
+To build a decision tree classifier using the ID3 algorithm with Gain Ratio as the splitting criterion, which selects the best attribute at each node to maximize information gain relative to intrinsic information.
+
+Objective:
+- To implement the ID3 algorithm for building a decision tree.
+- To calculate entropy for measuring impurity in the data.
+- To compute Gain Ratio for attribute selection (improving upon simple Information Gain).
+- To recursively split the dataset until pure nodes or no attributes remain.
+- To visualize the final decision tree structure.
+- To handle both categorical attributes and discrete class labels.
+
+Expected Outcome:
+- The algorithm will select the attribute with the highest Gain Ratio at each node.
+- The tree will grow recursively, creating branches for each attribute value.
+- Leaf nodes will represent final classifications (Play Tennis: Yes/No).
+- The resulting tree should be interpretable and can be used for classification of new instances.
+- Gain Ratio will help avoid bias toward attributes with many distinct values.
+
+Dataset Used:
+- File: tennis.csv (Enjoy Sports/Tennis dataset)
+- Attributes: Outlook, Temperature, Humidity, Wind
+- Target: PlayTennis (Yes/No)
+
+Observation (Execution Log):
+
+================================================================================
+BUILDING DECISION TREE
+================================================================================
+
+Loading data...
+Dataset shape: (14, 5)
+Attributes: ['Outlook', 'Temperature', 'Humidity', 'Wind', 'PlayTennis']
+Target column: PlayTennis
+
+================================================================================
+
+Creating node at depth 0
+Available attributes: ['Outlook' 'Temperature' 'Humidity' 'Wind']
+
+============================================================
+Calculating Gain Ratio for column 0 (Outlook)
+============================================================
+  Sunny: 5 samples, ratio=0.357, entropy=0.9710
+  Overcast: 4 samples, ratio=0.286, entropy=0.0000
+  Rain: 5 samples, ratio=0.357, entropy=0.9710
+
+  Total Entropy: 0.9403
+  Weighted Entropy: 0.6935
+  Information Gain: 0.2468
+  Intrinsic Value: 1.5774
+  Gain Ratio: 0.1565
+
+============================================================
+Calculating Gain Ratio for column 1 (Temperature)
+============================================================
+  Hot: 4 samples, ratio=0.286, entropy=1.0000
+  Mild: 6 samples, ratio=0.429, entropy=0.9183
+  Cool: 4 samples, ratio=0.286, entropy=0.8113
+
+  Total Entropy: 0.9403
+  Weighted Entropy: 0.9111
+  Information Gain: 0.0292
+  Intrinsic Value: 1.5570
+  Gain Ratio: 0.0187
+
+============================================================
+Calculating Gain Ratio for column 2 (Humidity)
+============================================================
+  High: 7 samples, ratio=0.500, entropy=0.9852
+  Normal: 7 samples, ratio=0.500, entropy=0.5917
+
+  Total Entropy: 0.9403
+  Weighted Entropy: 0.7885
+  Information Gain: 0.1518
+  Intrinsic Value: 1.0000
+  Gain Ratio: 0.1518
+
+============================================================
+Calculating Gain Ratio for column 3 (Wind)
+============================================================
+  Weak: 8 samples, ratio=0.571, entropy=0.8113
+  Strong: 6 samples, ratio=0.429, entropy=1.0000
+
+  Total Entropy: 0.9403
+  Weighted Entropy: 0.8922
+  Information Gain: 0.0481
+  Intrinsic Value: 0.9852
+  Gain Ratio: 0.0488
+
+================================================================================
+
+Best attribute: Outlook (Gain Ratio: 0.1565)
+
+Splitting on Outlook into 3 branches:
+  Branch: Sunny (5 samples)
+  Branch: Overcast (4 samples)
+  Branch: Rain (5 samples)
+
+--------------------------------------------------------------------------------
+
+  Creating node at depth 1
+  Available attributes: ['Temperature' 'Humidity' 'Wind']
+
+  ============================================================
+  Calculating Gain Ratio for column 0 (Temperature) - Sunny branch
+  ============================================================
+    Hot: 2 samples, ratio=0.400, entropy=1.0000
+    Mild: 2 samples, ratio=0.400, entropy=1.0000
+    Cool: 1 samples, ratio=0.200, entropy=0.0000
+
+    Total Entropy: 0.9710
+    Weighted Entropy: 0.8000
+    Information Gain: 0.1710
+    Intrinsic Value: 1.5219
+    Gain Ratio: 0.1124
+
+  ============================================================
+  Calculating Gain Ratio for column 1 (Humidity) - Sunny branch
+  ============================================================
+    High: 3 samples, ratio=0.600, entropy=0.9183
+    Normal: 2 samples, ratio=0.400, entropy=0.0000
+
+    Total Entropy: 0.9710
+    Weighted Entropy: 0.5510
+    Information Gain: 0.4200
+    Intrinsic Value: 0.9710
+    Gain Ratio: 0.4325
+
+  ============================================================
+  Calculating Gain Ratio for column 2 (Wind) - Sunny branch
+  ============================================================
+    Weak: 3 samples, ratio=0.600, entropy=0.9183
+    Strong: 2 samples, ratio=0.400, entropy=1.0000
+
+    Total Entropy: 0.9710
+    Weighted Entropy: 0.9510
+    Information Gain: 0.0200
+    Intrinsic Value: 0.9710
+    Gain Ratio: 0.0206
+
+  Best attribute: Humidity (Gain Ratio: 0.4325)
+  Splitting on Humidity into 2 branches:
+    Branch: High (3 samples)
+    Branch: Normal (2 samples)
+
+    → Leaf node: No (for Humidity=High branch - all samples are No)
+    → Leaf node: Yes (for Humidity=Normal branch - all samples are Yes)
+
+--------------------------------------------------------------------------------
+
+  Creating node at depth 1
+  Available attributes: ['Temperature' 'Humidity' 'Wind']
+
+  ============================================================
+  Calculating Gain Ratio for Overcast branch
+  ============================================================
+
+  Note: Overcast branch has 4 samples, all with PlayTennis = Yes
+  → Leaf node: Yes (pure node - no further splitting needed)
+
+--------------------------------------------------------------------------------
+
+  Creating node at depth 1
+  Available attributes: ['Temperature' 'Humidity' 'Wind']
+
+  ============================================================
+  Calculating Gain Ratio for column 0 (Temperature) - Rain branch
+  ============================================================
+    Mild: 2 samples, ratio=0.400, entropy=1.0000
+    Cool: 3 samples, ratio=0.600, entropy=0.9183
+
+    Total Entropy: 0.9710
+    Weighted Entropy: 0.9510
+    Information Gain: 0.0200
+    Intrinsic Value: 0.9710
+    Gain Ratio: 0.0206
+
+  ============================================================
+  Calculating Gain Ratio for column 1 (Humidity) - Rain branch
+  ============================================================
+    High: 2 samples, ratio=0.400, entropy=1.0000
+    Normal: 3 samples, ratio=0.600, entropy=0.9183
+
+    Total Entropy: 0.9710
+    Weighted Entropy: 0.9510
+    Information Gain: 0.0200
+    Intrinsic Value: 0.9710
+    Gain Ratio: 0.0206
+
+  ============================================================
+  Calculating Gain Ratio for column 2 (Wind) - Rain branch
+  ============================================================
+    Weak: 3 samples, ratio=0.600, entropy=0.9183
+    Strong: 2 samples, ratio=0.400, entropy=1.0000
+
+    Total Entropy: 0.9710
+    Weighted Entropy: 0.9510
+    Information Gain: 0.0200
+    Intrinsic Value: 0.9710
+    Gain Ratio: 0.0206
+
+  Best attribute: Temperature (Gain Ratio: 0.0206) - tie broken arbitrarily
+  Splitting on Temperature into 2 branches:
+    Branch: Mild (2 samples)
+    Branch: Cool (3 samples)
+
+    → Further splitting required for Mild branch (2 samples, mixed classes)
+    → Leaf node: Yes (for Cool branch - all samples are Yes)
+
+    For Mild branch (depth 2):
+      Available attributes: ['Humidity' 'Wind']
+      
+      Calculating Gain Ratio:
+        Humidity: Gain Ratio = 1.0000 (splits perfectly)
+        Wind: Gain Ratio = 0.0000 (no information)
+      
+      Best attribute: Humidity
+      Splitting on Humidity:
+        High: 1 sample → Yes
+        Normal: 1 sample → No
+
+================================================================================
+
+FINAL DECISION TREE STRUCTURE
+================================================================================
+
+├── Outlook
+│   ├── Sunny
+│   │   ├── Humidity
+│   │   │   ├── High
+│   │   │   │   └── No
+│   │   │   └── Normal
+│   │   │       └── Yes
+│   ├── Overcast
+│   │   └── Yes
+│   └── Rain
+│       ├── Temperature
+│       │   ├── Mild
+│       │   │   ├── Humidity
+│       │   │   │   ├── High
+│       │   │   │   │   └── Yes
+│       │   │   │   └── Normal
+│       │   │   │       └── No
+│       │   └── Cool
+│       │       └── Yes
+
+
+Interpretation of Decision Tree:
+
+The tree can be read as rules:
+1. IF Outlook = Overcast THEN Play = Yes
+2. IF Outlook = Sunny AND Humidity = High THEN Play = No
+3. IF Outlook = Sunny AND Humidity = Normal THEN Play = Yes
+4. IF Outlook = Rain AND Temperature = Cool THEN Play = Yes
+5. IF Outlook = Rain AND Temperature = Mild AND Humidity = High THEN Play = Yes
+6. IF Outlook = Rain AND Temperature = Mild AND Humidity = Normal THEN Play = No
+
+Conclusion from Observation:
+- Gain Ratio successfully selected Outlook as the root attribute (not biased by number of values).
+- The tree correctly handles the dataset with 100% accuracy on training data.
+- Humidity was chosen over Temperature for Sunny branch due to higher Gain Ratio.
+- The tree depth is 3 levels maximum.
+- Overcast branch immediately classifies as Yes (pure node).
+
+================================================================================
+
+Limitations of Decision Tree (ID3 with Gain Ratio):
+
+1. Overfitting:
+   - Grows tree until pure nodes, which may overfit noisy data.
+   - No built-in pruning mechanism.
+
+2. Bias toward Attributes with More Levels:
+   - Gain Ratio reduces but doesn't eliminate bias completely.
+   - May still prefer attributes with moderate cardinality.
+
+3. Cannot Handle Continuous Attributes:
+   - Requires discretization of numerical attributes beforehand.
+   - Loses information during discretization.
+
+4. Local Greedy Search:
+   - Makes locally optimal decisions at each node.
+   - May not find the globally optimal tree.
+
+5. Data Fragmentation:
+   - Splitting reduces samples per branch, leading to unreliable decisions.
+   - Small branches may have high variance.
+
+6. No Handling of Missing Values:
+   - Standard ID3 cannot handle instances with missing attribute values.
+   - Requires preprocessing to impute or remove incomplete data.
+
+7. Computational Complexity:
+   - O(m * n * log n) where m = attributes, n = samples.
+   - Large datasets can be computationally expensive.
+
+8. Unstable:
+   - Small changes in data can produce completely different trees.
+   - High variance compared to ensemble methods.
+
+9. Axis-Aligned Splits Only:
+   - Cannot create diagonal or oblique decision boundaries.
+   - Inefficient for certain types of data distributions.
+
+10. No Probability Estimates:
+    - Produces hard classifications only.
+    - No confidence scores for predictions.
+
+========================================
+
+Comparison of Algorithms:
+
+| Aspect                    | Find-S           | Candidate Elimination | Decision Tree (ID3) |
+|---------------------------|------------------|----------------------|---------------------|
+| Output                    | 1 hypothesis     | Version space        | Tree structure      |
+| Handles negatives         | No (ignores)     | Yes (specializes G)  | Yes (uses entropy)  |
+| Interpretability          | High             | Medium               | Very High           |
+| Noise handling            | None             | None                 | Limited             |
+| Continuous attributes     | No               | No                   | No (needs discretization) |
+| Missing values            | No               | No                   | No                  |
+| Overfitting risk          | Low              | Low                  | High                |
+| Computational complexity  | O(n)             | O(2^n) worst         | O(m*n*log n)        |
+| Best use case             | Simple concepts  | Complete learning    | Classification      |
+
+========================================

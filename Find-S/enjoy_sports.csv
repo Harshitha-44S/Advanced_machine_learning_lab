@@ -1,0 +1,5 @@
+﻿Sky,Air_temp,Humidity,Wind,Water,Forecast,Enjoy_sports
+Sunny,Warm,Normal,Strong,Warm,Same,1
+Sunny,Warm,High,Strong,Warm,Same,1
+Rainy,Cold,High,Strong,Warm,Change,0
+Sunny,Warm,High,Strong,Cold,Change,1
